@@ -1,0 +1,10 @@
+{
+  "name": "evidence-pass",
+  "version": "0.1.0",
+  "description": "Your coding agent reads your repo and writes a security questionnaire evidence sheet: auth, encryption, data location, backups, logging, dependency scanning, secrets and access control, with file:line citations and honest not-found answers. Read-only, runs locally, never claims compliance.",
+  "author": { "name": "UX Continuum", "url": "https://uxcontinuum.com" },
+  "homepage": "https://github.com/turleydesigns/evidence-pass",
+  "repository": "https://github.com/turleydesigns/evidence-pass",
+  "license": "MIT",
+  "keywords": ["security-questionnaire", "sig-lite", "caiq", "hecvat", "vendor-security", "evidence", "soc2-prep"]
+}

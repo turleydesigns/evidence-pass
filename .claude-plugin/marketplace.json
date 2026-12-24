@@ -1,0 +1,16 @@
+{
+  "name": "evidence-pass",
+  "description": "Evidence Pass: security questionnaire evidence from your own repo, gathered by your own coding agent.",
+  "owner": {
+    "name": "UX Continuum",
+    "url": "https://uxcontinuum.com"
+  },
+  "plugins": [
+    {
+      "name": "evidence-pass",
+      "source": "./",
+      "description": "Security questionnaire evidence from your own repo, gathered by your own coding agent. Read-only, file:line citations, honest not-found answers.",
+      "version": "0.1.0"
+    }
+  ]
+}

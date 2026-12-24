@@ -1,0 +1,5 @@
+{
+  "name": "evidence-pass",
+  "version": "0.1.0",
+  "description": "Security questionnaire evidence from your own repo: auth, encryption, data location, backups, logging, scanning, secrets, access control, with file:line citations. Read-only."
+}
