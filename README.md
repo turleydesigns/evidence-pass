@@ -27,7 +27,9 @@ Evidence Pass is a free skill for Claude Code, Cursor, Codex and other coding ag
 14. Incident response and security contact
 15. AI and model use
 
-Each item gets a status (FOUND, PARTLY, NOT FOUND, OUTSIDE THE CODE), a draft answer labelled **True today**, **True once you** do a named step, **Do not claim**, or **You answer this**, and the matching section names in SIG Lite, CAIQ v4 and HECVAT 4. The sheet ends with the questions no repo can answer (policies, MFA on company accounts, background checks, pen tests) and a short list of gaps worth closing.
+Each item gets a status (FOUND, PARTLY, NOT FOUND, OUTSIDE THE CODE, NOT USED), a draft answer labelled **True today**, **True once you** do a named step, **Do not claim**, or **You answer this**, and the matching section names in SIG Lite, CAIQ v4 and HECVAT 4. The sheet ends with the questions no repo can answer (policies, MFA on company accounts, background checks, pen tests) and a short list of gaps worth closing.
+
+See [a sample excerpt](examples/sample-excerpt.md) from a real run.
 
 ## Install
 
