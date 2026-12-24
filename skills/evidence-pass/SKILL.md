@@ -165,7 +165,7 @@ CAIQ codes are the Cloud Controls Matrix v4 domains: IAM Identity and Access Man
 3. Search your draft for anything that looks like a credential value. Replace with `[redacted]`.
 4. Search your draft for compliance words (compliant, certified, audited, attested, "SOC 2", "HIPAA", "GDPR", "secure") and make sure each appears only as a factual note or inside a "Do not claim" line.
 5. Make sure every NOT FOUND lists what you searched.
-6. Read each draft answer against its citations. Remove any word the citations do not support: "all", "every", "never", a human process, or a claim taken only from a code comment.
+6. Read each draft answer against its citations. Remove any word the citations do not support: "all", "every", "never", a human process, or a claim taken only from a code comment. In particular, never write "never committed" or "not in our repository history" unless you scanned the full history; write "none found in tracked files at this commit".
 
 ## Step 6. Write `security-evidence.md`
 
