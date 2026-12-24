@@ -25,6 +25,11 @@ const rails = [
   'Production paths only count.',
   'do not reproduce question text',
   'Re-open every cited',
+  'Comments are claims, not evidence.',
+  'No words wider than what you checked.',
+  'Describe code, not people.',
+  'is-shallow-repository',
+  'git history not scanned',
 ]
 for (const r of rails) check(body.includes(r), `SKILL.md lost a guard rail: ${r}`)
 for (let i = 1; i <= 15; i++) check(new RegExp(`^### ${i}\\. `, 'm').test(body), `SKILL.md missing evidence item ${i}`)

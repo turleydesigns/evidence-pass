@@ -22,6 +22,9 @@ The output is one file, `security-evidence.md`, at the repository root (or the p
 5. **"Not found" is a good answer.** When you searched and found nothing, say NOT FOUND and list what you searched for. Do not fill gaps with what is "probably" true.
 6. **Production paths only count.** Code in tests, fixtures, examples, docs, storybook, seed scripts, `node_modules`, `vendor`, `dist`, `build`, `.next` or commented-out blocks is not evidence of what production does. Mention it only if it matters (for example "a test checks that admin routes return 403").
 7. **Say who holds the rest.** Many answers live outside the code: the hosting dashboard, the database provider, the identity provider, company policy. Mark those OUTSIDE THE CODE and name where the founder should look.
+8. **Comments are claims, not evidence.** A comment or docstring that says "every read is logged" or "nothing is stored" tells you what to check, not what is true. Cite the code that does it. If you only have the comment, say "a code comment states ..." and do not repeat it in the draft answer as fact.
+9. **No words wider than what you checked.** Do not write "all", "every", "never" or "always" unless you checked every instance (every route, every table, the whole git history). Scope the sentence to what you looked at: "the four POST handlers in `api/`", "in tracked files at this commit".
+10. **Describe code, not people.** Draft answers state what the code does. Never describe a human process the code cannot show (who reviews pull requests, whether tests are run before deploys, how often keys rotate). Those go under "You answer this".
 
 ## Status and answer labels
 
@@ -30,6 +33,7 @@ Each evidence item gets one **status**:
 - **PARTLY**: some of it is in the code; name exactly what is missing.
 - **NOT FOUND**: you searched and it is not in the code. List the searches.
 - **OUTSIDE THE CODE**: the answer depends on a provider, a dashboard or a policy. Name the provider and the setting or document to check.
+- **NOT USED**: the product has no such feature at all (no user logins, no AI calls, no database). Say how you know, with citations, for example "no auth library in `package.json`, no login route, no session handling found".
 
 Each item also gets a **draft answer** with one label (the same labels Questionnaire Rescue uses):
 - **True today**: the cited code supports the answer as written.
@@ -40,6 +44,7 @@ Each item also gets a **draft answer** with one label (the same labels Questionn
 ## Step 1. Map the repository (about 5 minutes)
 
 1. Record the commit: `git rev-parse --short HEAD` and `git log -1 --format=%cs`. Note if the working tree has uncommitted changes (`git status --porcelain | head`), because the sheet then describes uncommitted code.
+   - Run `git rev-parse --is-shallow-repository`. If it prints `true`, the clone has only part of the history: draw NO conclusions from commit counts, merge commits or "never committed" checks, and say in the header that history was not available.
 2. List the top level and find the stack: `package.json`, lockfiles, `requirements*.txt`, `pyproject.toml`, `Gemfile`, `go.mod`, `Cargo.toml`, `composer.json`, `pom.xml`, `build.gradle`, `Dockerfile`, `docker-compose*`, `Package.swift`.
 3. Find where it runs: `vercel.json`, `netlify.toml`, `fly.toml`, `render.yaml`, `railway.json`, `app.yaml`, `Procfile`, `serverless.yml`, `wrangler.toml`, `amplify.yml`, `*.tf`, `k8s/`, `helm/`, `.github/workflows/`, `.gitlab-ci.yml`, `cloudbuild.yaml`.
 4. Find data stores and services: database clients and ORMs (Prisma, Drizzle, Sequelize, TypeORM, SQLAlchemy, ActiveRecord, Supabase, Firebase, Turso/libsql, Mongo, Redis), schema and migration folders, storage SDKs (S3, R2, GCS, Supabase Storage), and every third-party SDK in the dependency file.
@@ -102,13 +107,15 @@ For each item: run the searches, open every promising hit, decide whether it is 
 
 ### 10. Secrets handling
 - Look for: how secrets reach the app (environment variables, a secret manager client such as AWS Secrets Manager, Doppler, 1Password, Vault, Infisical), `.gitignore` entries for `.env*`, tracked env or key files (Step 1, item 6), hardcoded credentials in source (`sk_live_`, `sk_test_`, `AKIA`, `ghp_`, `xox`, `-----BEGIN`, `api_key = "`, `password = "`, long random strings assigned to key-like names).
+- `git ls-files` and a search of tracked files cover the current commit only. A secret removed in a later commit is still in history. Say "none found in tracked files at this commit; git history not scanned" and suggest a history scan (for example `gitleaks detect --redact`) as a gap, unless you actually scanned history.
 - Publishable keys are public by design (Stripe `pk_`, Supabase anon key, Firebase web config, Google Maps browser keys with referrer limits). Do not report them as leaks. Note when security then depends on another control (Supabase anon key relies on RLS).
 - Secrets sent to the browser: any secret-looking variable exposed through a public prefix (`NEXT_PUBLIC_`, `VITE_`, `PUBLIC_`, `EXPO_PUBLIC_`, `REACT_APP_`). Cite it.
 - Key rotation and who can read production secrets are OUTSIDE THE CODE.
 
 ### 11. Change management and secure development
 - Look for: CI workflows that run tests, linting or type checks on pull requests; `CODEOWNERS`; pull request templates; branch or environment config for staging and production; database migration tooling; test folders and roughly how many test files exist.
-- Branch protection and required reviews are repository settings: OUTSIDE THE CODE. Commit history can show whether merges go through pull requests (`git log --merges --oneline | head`), which is supporting evidence, not proof.
+- Branch protection and required reviews are repository settings: OUTSIDE THE CODE. Commit history can show whether merges go through pull requests (`git log --merges --oneline | head`), which is supporting evidence, not proof. Skip this on a shallow clone (Step 1).
+- Test files existing is not the same as tests running. Without CI config, say "a test suite exists; nothing in the repo runs it automatically" and put "do you run tests before each deploy" under You answer this.
 
 ### 12. Application security controls
 - Look for: security headers (`Content-Security-Policy`, `X-Frame-Options`, `frame-ancestors`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) in middleware, framework config or host config; input validation (zod, yup, joi, pydantic, class-validator, strong params); parameterized queries versus string-built SQL; CSRF protection; CORS settings (flag `*` with credentials); rate limiting (`ratelimit`, `upstash`, `express-rate-limit`, `slowapi`); file upload limits; webhook signature checks (for example `stripe.webhooks.constructEvent`).
@@ -157,11 +164,12 @@ CAIQ codes are the Cloud Controls Matrix v4 domains: IAM Identity and Access Man
 
 ## Step 5. Check your own work before writing
 
-1. Re-open every cited `path:line` and confirm the line number and that it says what you claim. Fix or remove anything that does not hold.
+1. Re-open every cited `path:line` and confirm the line number and that it says what you claim. Fix or remove anything that does not hold. You may edit your own sheet to fix it.
 2. Remove any citation from tests, examples, fixtures or dead code that you used as production evidence.
 3. Search your draft for anything that looks like a credential value. Replace with `[redacted]`.
 4. Search your draft for compliance words (compliant, certified, audited, attested, "SOC 2", "HIPAA", "GDPR", "secure") and make sure each appears only as a factual note or inside a "Do not claim" line.
 5. Make sure every NOT FOUND lists what you searched.
+6. Read each draft answer against its citations. Remove any word the citations do not support: "all", "every", "never", a human process, or a claim taken only from a code comment.
 
 ## Step 6. Write `security-evidence.md`
 
@@ -170,7 +178,7 @@ Use exactly this structure:
 ```markdown
 # Security evidence sheet
 
-- Repository: <name> at commit <short sha> (<commit date>)<, with uncommitted changes if any>
+- Repository: <name> at commit <short sha> (<commit date>)<, with uncommitted changes if any><; shallow clone, history not checked if so>
 - Generated: <today's date> by <agent name> running Evidence Pass
 - Scope: what the code in this repository shows. Not an audit, not a certification, and not a statement that the product is secure or compliant.
 
@@ -186,7 +194,7 @@ Use exactly this structure:
 ## Evidence
 
 ### 1. Authentication
-**Status:** FOUND / PARTLY / NOT FOUND / OUTSIDE THE CODE
+**Status:** FOUND / PARTLY / NOT FOUND / OUTSIDE THE CODE / NOT USED
 **What the code shows:**
 - <claim> (`path/to/file.ts:42`)
 **What the code does not show:**
