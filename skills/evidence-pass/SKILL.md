@@ -74,7 +74,7 @@ For each item: run the searches, open every promising hit, decide whether it is 
 ### 4. Encryption at rest and key management
 - Look for: field-level encryption (`encrypt(`, `crypto.createCipheriv`, `AES`, `kms`, `pgcrypto`, `sodium`, `fernet`), KMS or Vault clients, encrypted storage options in IaC (`encrypted = true`, `kms_key_id`, `server_side_encryption`).
 - Most managed databases and storage encrypt at rest by default, but that is a provider fact, not a code fact. Without IaC or code that sets it, the status is OUTSIDE THE CODE: name the provider and say "check the provider's security page or SOC 2 report".
-- Never write "data is encrypted at rest" from code alone unless a cited line sets it.
+- Never write "data is encrypted at rest" from code alone unless a cited line sets it. The same goes for the draft answer: do not state a provider's encryption as fact ("encryption is provided by <host>"); write "<host> states it encrypts data at rest; confirm on its security page before you answer".
 
 ### 5. Hosting and where data lives
 - Look for: hosting config (file names in Step 1), region settings (`regions` in vercel.json are function regions, `primary_region` in fly.toml, `region` in IaC or SDK config, `location`, `AWS_REGION`), database host names that reveal a region, storage bucket regions.
