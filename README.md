@@ -112,3 +112,12 @@ Issues and pull requests welcome, especially false positives: paste the claim, t
 ## License
 
 MIT. Made by [UX Continuum](https://uxcontinuum.com).
+
+## More from Turley Designs
+
+- [Smoke Run](https://getsmokerun.com/): tests your signup and checkout
+- [RelayPlane](https://relayplane.com/): open source LLM gateway
+- [Carrykeys](https://carrykeys.turleydesigns.com/): license keys after Lemon Squeezy
+- [Token Cutoff](https://token-cutoff.turleydesigns.com/): Zendesk API token cutoff check
+
+[All Turley Designs products](https://turleydesigns.com/products)
