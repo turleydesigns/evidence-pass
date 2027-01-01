@@ -115,7 +115,7 @@ MIT. Made by [UX Continuum](https://uxcontinuum.com).
 
 ## More from Turley Designs
 
-- [Smoke Run](https://getsmokerun.com/): tests your signup and checkout
+- [Smoke Run](https://getsmokerun.com/?utm_source=evidence-pass&utm_medium=td-network&utm_campaign=more-from): tests your signup and checkout
 - [RelayPlane](https://relayplane.com/): open source LLM gateway
 - [Carrykeys](https://carrykeys.turleydesigns.com/): license keys after Lemon Squeezy
 - [Token Cutoff](https://token-cutoff.turleydesigns.com/): Zendesk API token cutoff check
